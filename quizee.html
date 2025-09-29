@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quizeera — Made with love by Vrinda Sharma</title>
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --accent: #06b6d4;
+        --muted: #94a3b8;
+        --success: #10b981;
+        --danger: #ef4444;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, #071124 0%, #071431 100%);
+        color: #e6eef6;
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 28px;
+      }
+      .container {
+        width: 1100px;
+        max-width: 96%;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #7c3aed);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Home */
+      .home {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 18px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+      }
+      .sections {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .section-btn {
+        padding: 18px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          transparent
+        );
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .section-btn h3 {
+        margin: 0;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .start-btn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #002632;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* Quiz */
+      .quiz-wrap {
+        display: none;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .timer {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .progress {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress > i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), #7c3aed);
+        width: 0%;
+      }
+      .question {
+        margin-top: 16px;
+      }
+      .qnum {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .qtxt {
+        font-size: 18px;
+        margin: 8px 0;
+      }
+      .choices {
+        display: grid;
+        gap: 10px;
+      }
+      .choice {
+        padding: 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .choice:hover {
+        transform: translateY(-2px);
+      }
+      .choice.selected {
+        outline: 2px solid rgba(6, 182, 212, 0.18);
+      }
+      .choice.correct {
+        background: rgba(16, 185, 129, 0.12);
+        border-color: rgba(16, 185, 129, 0.22);
+      }
+      .choice.wrong {
+        background: rgba(239, 68, 68, 0.08);
+        border-color: rgba(239, 68, 68, 0.16);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .btn {
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #002632;
+        font-weight: 700;
+      }
+
+      /* footer */
+      footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal .card {
+        max-width: 520px;
+        width: 100%;
+      }
+      .result-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 8px 0;
+      }
+      .small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 880px) {
+        .home {
+          grid-template-columns: 1fr;
+        }
+        .sections {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo">QZ</div>
+          <div>
+            <h1>Quizeera</h1>
+            <div class="sub">made with love by Vrinda Sharma</div>
+          </div>
+        </div>
+        <div class="sub">
+          4 Sections • 20 questions each • 20 min per section
+        </div>
+      </header>
+
+      <main>
+        <div class="home">
+          <div class="card">
+            <h2>Choose a section to start</h2>
+            <p class="small">
+              Each section contains 20 randomized questions. A 20-minute timer
+              runs per section (1 minute per question). Questions & options mix
+              each refresh.
+            </p>
+
+            <div class="sections" id="sections">
+              <!-- section buttons generated by JS -->
+            </div>
+          </div>
+
+          <aside class="card">
+            <h3>How it works</h3>
+            <ol class="small">
+              <li>Pick a section — Coding, Facts, GK, English.</li>
+              <li>20 questions will load in random order.</li>
+              <li>
+                Each section has a 20:00 timer. Every 60s auto-advances to next
+                question.
+              </li>
+              <li>
+                At the end press Submit or let the timer expire to see results.
+              </li>
+            </ol>
+            <div style="margin-top: 12px">
+              <strong>Tip:</strong> You can move between questions freely.
+              Unanswered questions are counted as skipped.
+            </div>
+          </aside>
+        </div>
+
+        <!-- Quiz view -->
+        <div class="quiz-wrap card" id="quizWrap">
+          <div class="topbar">
+            <div>
+              <div class="qtitle">
+                <strong id="sectionTitle">Section</strong>
+              </div>
+              <div class="small">
+                Question <span id="curNum">1</span> of
+                <span id="totalNum">20</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <div class="timer" id="timer">20:00</div>
+              <div style="width: 220px">
+                <div class="progress"><i id="progBar"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="qnum" id="qNumLabel">Q1</div>
+            <div class="qtxt" id="qText">Question text</div>
+            <div class="choices" id="choices"></div>
+          </div>
+
+          <div class="nav">
+            <button class="btn" id="prevBtn">Prev</button>
+            <button class="btn" id="nextBtn">Next</button>
+            <div style="flex: 1"></div>
+            <button class="btn" id="markBtn">Mark for review</button>
+            <button class="btn primary" id="submitBtn">Submit</button>
+          </div>
+
+          <div style="margin-top: 12px">
+            <div class="small">Jump to question:</div>
+            <div
+              id="jump"
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"
+            ></div>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <div>Quizeera © <span id="year"></span></div>
+        <div class="small">Made with ❤️ by Vrinda Sharma</div>
+      </footer>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal" id="resultModal">
+      <div class="card">
+        <h2>Quiz Results</h2>
+        <div class="result-row">
+          <div class="small">Section</div>
+          <div id="resSection">-</div>
+        </div>
+        <div class="result-row">
+          <div class="small">Total Questions</div>
+          <div id="resTotal">20</div>
+        </div>
+        <div class="result-row">
+          <div class="small">Attempted</div>
+          <div id="resAttempted">0</div>
+        </div>
+        <div class="result-row">
+          <div class="small">Skipped</div>
+          <div id="resSkipped">0</div>
+        </div>
+        <div class="result-row">
+          <div class="small">Correct</div>
+          <div id="resCorrect">0</div>
+        </div>
+        <div class="result-row">
+          <div class="small">Score</div>
+          <div id="resScore">0 / 20</div>
+        </div>
+        <div
+          style="
+            margin-top: 12px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+          "
+        >
+          <button class="btn" id="closeResult">Close</button>
+          <button class="btn primary" id="retakeBtn">Re-take (Home)</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---------- Data: 20 questions per section ----------
+      // Minimal but varied sample banks. You can extend these arrays.
+      const BANKS = {
+        Coding: [
+          {
+            q: "What does HTML stand for?",
+            opts: [
+              "Hyper Text Markup Language",
+              "Home Tool Markup Language",
+              "Hyperlinks and Text Markup Language",
+              "Hyper Transfer Markup Language",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which tag is used to create a hyperlink?",
+            opts: ["<a>", "<link>", "<href>", "<url>"],
+            a: 0,
+          },
+          {
+            q: "Which CSS property controls text size?",
+            opts: ["font-size", "text-style", "font-weight", "text-size"],
+            a: 0,
+          },
+          {
+            q: "How do you include an external JavaScript file?",
+            opts: [
+              '<script src="app.js">',
+              '<js src="app.js">',
+              '<script href="app.js">',
+              '<include src="app.js">',
+            ],
+            a: 0,
+          },
+          {
+            q: "Which method converts JSON string to object in JS?",
+            opts: [
+              "JSON.parse",
+              "JSON.stringify",
+              "JSON.toObject",
+              "JSON.convert",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which property is used to change background color in CSS?",
+            opts: [
+              "background-color",
+              "color-bg",
+              "bgcolor",
+              "backgroundStyle",
+            ],
+            a: 0,
+          },
+          {
+            q: "What does CSS stand for?",
+            opts: [
+              "Cascading Style Sheets",
+              "Computer Style Sheets",
+              "Creative Style System",
+              "Coded Style Sheets",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which HTML element is semantic for navigation?",
+            opts: ["<nav>", "<navigation>", "<menu>", "<nav-section>"],
+            a: 0,
+          },
+          {
+            q: "Which operator is used for strict equality in JavaScript?",
+            opts: ["===", "==", "!==", "=>"],
+            a: 0,
+          },
+          {
+            q: 'How to select an element with id "main" in CSS?',
+            opts: ["#main", ".main", "main", "*main"],
+            a: 0,
+          },
+          {
+            q: "Which HTML attribute specifies inline CSS?",
+            opts: ["style", "class", "css", "inline"],
+            a: 0,
+          },
+          {
+            q: "How do you write a comment in JavaScript?",
+            opts: [
+              "// comment",
+              "/* comment */",
+              "<!-- comment -->",
+              "Both A and B",
+            ],
+            a: 3,
+          },
+          {
+            q: "Which function shows an alert dialog in JS?",
+            opts: ["alert()", "prompt()", "confirm()", "msg()"],
+            a: 0,
+          },
+          {
+            q: "In CSS, what does flex-direction: column do?",
+            opts: [
+              "Stacks items vertically",
+              "Stacks items horizontally",
+              "Centers items",
+              "Gives columnar margin",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which HTML5 element is used for main content?",
+            opts: ["<main>", "<section>", "<div>", "<article>"],
+            a: 0,
+          },
+          {
+            q: "How to prevent default event action in JS?",
+            opts: [
+              "e.preventDefault()",
+              "e.stopPropagation()",
+              "return false",
+              "e.cancel()",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which CSS unit is relative to the font-size of the root?",
+            opts: ["rem", "em", "px", "%"],
+            a: 0,
+          },
+          {
+            q: "What will console.log(typeof NaN) output?",
+            opts: ['"number"', '"NaN"', '"undefined"', '"object"'],
+            a: 0,
+          },
+          {
+            q: "Which property makes elements responsive in CSS?",
+            opts: ["max-width:100%", "width:auto", "flex:1", "display:block"],
+            a: 0,
+          },
+          {
+            q: 'How do you add a class "active" to an element in JS?',
+            opts: [
+              'el.classList.add("active")',
+              'el.addClass("active")',
+              'el.class = "active"',
+              'setClass(el,"active")',
+            ],
+            a: 0,
+          },
+        ],
+        Facts: [
+          {
+            q: "Which planet in our solar system is known for its rings?",
+            opts: ["Saturn", "Mars", "Jupiter", "Venus"],
+            a: 0,
+          },
+          {
+            q: "What is the approximate age of the universe?",
+            opts: [
+              "13.8 billion years",
+              "4.5 billion years",
+              "100 billion years",
+              "1.4 million years",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which gas is most abundant in Earth's atmosphere?",
+            opts: ["Nitrogen", "Oxygen", "Carbon Dioxide", "Argon"],
+            a: 0,
+          },
+          {
+            q: "What causes the seasons on Earth?",
+            opts: [
+              "Tilt of Earth's axis",
+              "Distance from Sun",
+              "Solar flares",
+              "Moon's gravity",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which is the largest mammal?",
+            opts: ["Blue whale", "Elephant", "Giraffe", "Hippopotamus"],
+            a: 0,
+          },
+          {
+            q: "How many bones are there in the adult human body?",
+            opts: ["206", "201", "210", "196"],
+            a: 0,
+          },
+          {
+            q: "Which vitamin is produced when skin is exposed to sunlight?",
+            opts: ["Vitamin D", "Vitamin C", "Vitamin B12", "Vitamin A"],
+            a: 0,
+          },
+          {
+            q: "What is the chemical symbol for Gold?",
+            opts: ["Au", "Ag", "Gd", "Go"],
+            a: 0,
+          },
+          {
+            q: "Which is the hottest planet in the solar system?",
+            opts: ["Venus", "Mercury", "Mars", "Jupiter"],
+            a: 0,
+          },
+          {
+            q: "What phenomenon causes a straw to appear bent in water?",
+            opts: ["Refraction", "Reflection", "Diffraction", "Dispersion"],
+            a: 0,
+          },
+          {
+            q: "What percentage of Earth is covered by water?",
+            opts: ["~71%", "~50%", "~30%", "~85%"],
+            a: 0,
+          },
+          {
+            q: "Which particle has a negative charge?",
+            opts: ["Electron", "Proton", "Neutron", "Photon"],
+            a: 0,
+          },
+          {
+            q: "What is the freezing point of water in Celsius?",
+            opts: ["0°C", "32°C", "100°C", "-10°C"],
+            a: 0,
+          },
+          {
+            q: "Which organ filters blood in the human body?",
+            opts: ["Kidneys", "Liver", "Lungs", "Spleen"],
+            a: 0,
+          },
+          {
+            q: "What is the center of an atom called?",
+            opts: ["Nucleus", "Core", "Proton", "Electron"],
+            a: 0,
+          },
+          {
+            q: "Which gas do plants primarily take in for photosynthesis?",
+            opts: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+            a: 0,
+          },
+          {
+            q: "What is the brightest star seen from Earth (excluding Sun)?",
+            opts: ["Sirius", "Polaris", "Vega", "Betelgeuse"],
+            a: 0,
+          },
+          {
+            q: "Which scale measures earthquake magnitude?",
+            opts: [
+              "Richter scale",
+              "Fujita scale",
+              "Beaufort scale",
+              "Mercalli scale",
+            ],
+            a: 0,
+          },
+          {
+            q: "What is the largest organ in the human body?",
+            opts: ["Skin", "Liver", "Lungs", "Heart"],
+            a: 0,
+          },
+          {
+            q: "Which element has atomic number 1?",
+            opts: ["Hydrogen", "Helium", "Oxygen", "Carbon"],
+            a: 0,
+          },
+        ],
+        GK: [
+          {
+            q: "Which country has the largest population?",
+            opts: ["China", "India", "USA", "Indonesia"],
+            a: 0,
+          },
+          {
+            q: 'Who wrote the play "Romeo and Juliet"?',
+            opts: [
+              "William Shakespeare",
+              "Oscar Wilde",
+              "George Bernard Shaw",
+              "T.S. Eliot",
+            ],
+            a: 0,
+          },
+          {
+            q: "The Taj Mahal is located in which Indian city?",
+            opts: ["Agra", "Delhi", "Jaipur", "Mumbai"],
+            a: 0,
+          },
+          {
+            q: "Which is the world's largest ocean?",
+            opts: [
+              "Pacific Ocean",
+              "Atlantic Ocean",
+              "Indian Ocean",
+              "Arctic Ocean",
+            ],
+            a: 0,
+          },
+          {
+            q: "Who is known as the father of modern physics?",
+            opts: [
+              "Albert Einstein",
+              "Isaac Newton",
+              "Galileo Galilei",
+              "Niels Bohr",
+            ],
+            a: 1,
+          },
+          {
+            q: "Which organization promotes international peace and cooperation?",
+            opts: ["United Nations", "NATO", "WHO", "ASEAN"],
+            a: 0,
+          },
+          {
+            q: "How many continents are there?",
+            opts: ["7", "6", "5", "8"],
+            a: 0,
+          },
+          {
+            q: "What is the capital of France?",
+            opts: ["Paris", "Berlin", "Madrid", "Rome"],
+            a: 0,
+          },
+          {
+            q: "Which language is primarily spoken in Brazil?",
+            opts: ["Portuguese", "Spanish", "English", "French"],
+            a: 0,
+          },
+          {
+            q: "Who painted the Mona Lisa?",
+            opts: [
+              "Leonardo da Vinci",
+              "Pablo Picasso",
+              "Vincent van Gogh",
+              "Claude Monet",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which metal is a good conductor of electricity?",
+            opts: ["Copper", "Plastic", "Rubber", "Wood"],
+            a: 0,
+          },
+          {
+            q: "Which country invented paper?",
+            opts: ["China", "Egypt", "Greece", "India"],
+            a: 0,
+          },
+          {
+            q: "Which city is known as the Big Apple?",
+            opts: ["New York", "Los Angeles", "Chicago", "Miami"],
+            a: 0,
+          },
+          {
+            q: "What is the currency of Japan?",
+            opts: ["Yen", "Dollar", "Euro", "Won"],
+            a: 0,
+          },
+          {
+            q: "Which event started World War II?",
+            opts: [
+              "Invasion of Poland",
+              "Assassination of Archduke Franz Ferdinand",
+              "Pearl Harbor",
+              "Battle of Britain",
+            ],
+            a: 0,
+          },
+          {
+            q: "Who discovered penicillin?",
+            opts: [
+              "Alexander Fleming",
+              "Marie Curie",
+              "Louis Pasteur",
+              "Gregor Mendel",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which is the tallest mountain in the world?",
+            opts: ["Mount Everest", "K2", "Kangchenjunga", "Lhotse"],
+            a: 0,
+          },
+          {
+            q: "Which country hosted the 2016 Summer Olympics?",
+            opts: ["Brazil", "China", "UK", "Russia"],
+            a: 0,
+          },
+          {
+            q: "What does GDP stand for?",
+            opts: [
+              "Gross Domestic Product",
+              "General Domestic Product",
+              "Gross Development Product",
+              "General Development Product",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which organ is primarily responsible for breathing?",
+            opts: ["Lungs", "Heart", "Kidney", "Liver"],
+            a: 0,
+          },
+        ],
+        English: [
+          {
+            q: 'Choose the correct plural form: "Child"',
+            opts: ["Children", "Childs", "Childes", "Childrens"],
+            a: 0,
+          },
+          {
+            q: 'Which is the correct past tense of "go"?',
+            opts: ["Went", "Goed", "Gone", "Going"],
+            a: 0,
+          },
+          {
+            q: "Pick the correct sentence.",
+            opts: [
+              "She has been to London.",
+              "She have been to London.",
+              "She been to London.",
+              "She are been to London.",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which word is an adjective?",
+            opts: ["Beautiful", "Run", "Quickly", "Happiness"],
+            a: 0,
+          },
+          {
+            q: 'Select the correct article: "___ apple a day"',
+            opts: ["An", "A", "The", "No article"],
+            a: 0,
+          },
+          {
+            q: 'Which is a synonym of "happy"?',
+            opts: ["Joyful", "Sad", "Angry", "Tired"],
+            a: 0,
+          },
+          {
+            q: 'Choose correct preposition: "She is good ___ math"',
+            opts: ["at", "in", "on", "with"],
+            a: 0,
+          },
+          {
+            q: "Which sentence is passive?",
+            opts: [
+              "The cake was eaten by him.",
+              "He ate the cake.",
+              "He is eating cake.",
+              "He will eat cake.",
+            ],
+            a: 0,
+          },
+          {
+            q: "Correct spelling:",
+            opts: [
+              "Accommodation",
+              "Acommodation",
+              "Acomodation",
+              "Accomadation",
+            ],
+            a: 0,
+          },
+          {
+            q: "Which is an adverb?",
+            opts: ["Quickly", "Quick", "Quicker", "Quickness"],
+            a: 0,
+          },
+          {
+            q: 'Select correct pair: "Their/There/They\'re" for possession',
+            opts: ["Their", "There", "They're", "None"],
+            a: 0,
+          },
+          {
+            q: 'Complete: "If I ___ you, I would apologize."',
+            opts: ["were", "was", "am", "be"],
+            a: 0,
+          },
+          {
+            q: 'Choose correct comparative: "good" ->',
+            opts: ["better", "more good", "gooder", "best"],
+            a: 0,
+          },
+          {
+            q: "Which is a conjunction?",
+            opts: ["And", "But", "Or", "All of the above"],
+            a: 3,
+          },
+          {
+            q: 'Select correct tense: "She ____ already left."',
+            opts: ["has", "have", "had", "is"],
+            a: 0,
+          },
+          {
+            q: 'Choose correct form: "He suggested that she ___ early."',
+            opts: ["come", "came", "comes", "coming"],
+            a: 0,
+          },
+          {
+            q: "Which is countable?",
+            opts: ["Apple", "Water", "Rice", "Air"],
+            a: 0,
+          },
+          {
+            q: "Pick the sentence with correct punctuation.",
+            opts: [
+              "Let's eat, grandma.",
+              "Lets eat grandma.",
+              "Let's eat grandma",
+              "Let's eat; grandma",
+            ],
+            a: 0,
+          },
+          {
+            q: 'Which word is opposite of "ancient"?',
+            opts: ["Modern", "Old", "Historic", "Antique"],
+            a: 0,
+          },
+          {
+            q: 'Choose the modal verb: "You ___ study harder."',
+            opts: ["should", "do", "are", "be"],
+            a: 0,
+          },
+        ],
+      };
+
+      // ---------- Utility helpers ----------
+      function shuffle(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Create section cards
+      const SECTIONS = ["Coding", "Facts", "GK", "English"];
+      const sectionsEl = document.getElementById("sections");
+      SECTIONS.forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "section-btn";
+        div.innerHTML = `<h3>${s}</h3><div class="meta">20 randomized questions • 20 min</div><a class="start-btn" data-section="${s}">Start</a>`;
+        sectionsEl.appendChild(div);
+      });
+
+      // DOM refs
+      const quizWrap = document.getElementById("quizWrap");
+      const sectionTitle = document.getElementById("sectionTitle");
+      const qText = document.getElementById("qText");
+      const choicesEl = document.getElementById("choices");
+      const curNum = document.getElementById("curNum");
+      const totalNum = document.getElementById("totalNum");
+      const timerEl = document.getElementById("timer");
+      const progBar = document.getElementById("progBar");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const markBtn = document.getElementById("markBtn");
+      const jump = document.getElementById("jump");
+      const qNumLabel = document.getElementById("qNumLabel");
+
+      // result modal
+      const resultModal = document.getElementById("resultModal");
+      const resSection = document.getElementById("resSection");
+      const resTotal = document.getElementById("resTotal");
+      const resAttempted = document.getElementById("resAttempted");
+      const resSkipped = document.getElementById("resSkipped");
+      const resCorrect = document.getElementById("resCorrect");
+      const resScore = document.getElementById("resScore");
+      const closeResult = document.getElementById("closeResult");
+      const retakeBtn = document.getElementById("retakeBtn");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Quiz state
+      let state = {
+        section: null,
+        questions: [], // shuffled set of 20
+        index: 0,
+        answers: Array(20).fill(null), // user's chosen index or null
+        marked: Array(20).fill(false),
+        correctCount: 0,
+        timer: null,
+        totalTime: 20 * 60, // 20 minutes in seconds
+        remaining: 20 * 60,
+        perQinterval: null,
+        perQRemaining: 60,
+      };
+
+      // Start handlers
+      document.querySelectorAll(".start-btn").forEach((btn) =>
+        btn.addEventListener("click", (e) => {
+          const sec = e.target.dataset.section;
+          startSection(sec);
+        })
+      );
+
+      function startSection(sec) {
+        state.section = sec;
+        // copy and shuffle questions of chosen section
+        const pool = JSON.parse(JSON.stringify(BANKS[sec]));
+        shuffle(pool);
+        state.questions = pool.slice(0, 20); // ensure 20
+        // also shuffle each question's options so answers stay consistent -> we must remap answer index
+        state.questions = state.questions.map((q) => {
+          const opts = q.opts ? q.opts : q.opts; // safe
+          const arr = q.opts.map((t, i) => ({ t, i }));
+          shuffle(arr);
+          const newIndex = arr.findIndex((x) => x.i === q.a);
+          return { q: q.q, opts: arr.map((x) => x.t), a: newIndex };
+        });
+        state.index = 0;
+        state.answers = Array(20).fill(null);
+        state.marked = Array(20).fill(false);
+        state.correctCount = 0;
+        state.totalTime = 20 * 60;
+        state.remaining = state.totalTime;
+        state.perQRemaining = 60;
+        // UI
+        sectionTitle.textContent = sec;
+        totalNum.textContent = state.questions.length;
+        populateJump();
+        showQuiz();
+        renderQuestion();
+        startTimer();
+      }
+
+      function populateJump() {
+        jump.innerHTML = "";
+        state.questions.forEach((_, i) => {
+          const b = document.createElement("button");
+          b.className = "btn";
+          b.textContent = i + 1;
+          b.addEventListener("click", () => {
+            goTo(i);
+          });
+          jump.appendChild(b);
+        });
+      }
+
+      function showQuiz() {
+        document.querySelector(".home").style.display = "none";
+        quizWrap.style.display = "block";
+      }
+
+      function goTo(i) {
+        if (i < 0) i = 0;
+        if (i >= state.questions.length) i = state.questions.length - 1;
+        state.index = i;
+        state.perQRemaining = 60;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const cur = state.questions[state.index];
+        curNum.textContent = state.index + 1;
+        qNumLabel.textContent = "Q" + (state.index + 1);
+        qText.textContent = cur.q;
+        choicesEl.innerHTML = "";
+        cur.opts.forEach((opt, idx) => {
+          const d = document.createElement("div");
+          d.className = "choice";
+          d.textContent = opt;
+          if (state.answers[state.index] === idx) d.classList.add("selected");
+          d.addEventListener("click", () => {
+            selectChoice(idx);
+          });
+          choicesEl.appendChild(d);
+        });
+        updateJumpUI();
+      }
+
+      function selectChoice(idx) {
+        state.answers[state.index] = idx;
+        // visually mark
+        Array.from(choicesEl.children).forEach((ch, i) => {
+          ch.classList.toggle("selected", i === idx);
+        });
+      }
+
+      function updateJumpUI() {
+        Array.from(jump.children).forEach((b, i) => {
+          b.style.opacity = state.answers[i] === null ? 0.7 : 1;
+          b.style.border =
+            state.index === i ? "2px solid rgba(6,182,212,0.16)" : "none";
+          b.style.background = state.marked[i] ? "rgba(124,58,237,0.12)" : "";
+        });
+      }
+
+      prevBtn.addEventListener("click", () => {
+        goTo(state.index - 1);
+      });
+      nextBtn.addEventListener("click", () => {
+        goTo(state.index + 1);
+      });
+      markBtn.addEventListener("click", () => {
+        state.marked[state.index] = !state.marked[state.index];
+        updateJumpUI();
+      });
+
+      // Timer & auto-advance logic
+      function startTimer() {
+        clearInterval(state.timer);
+        clearInterval(state.perQinterval);
+        state.timer = setInterval(() => {
+          state.remaining--;
+          state.perQRemaining--;
+          updateTimerUI();
+          if (state.perQRemaining <= 0) {
+            // auto-advance
+            autoAdvance();
+          }
+          if (state.remaining <= 0) {
+            clearInterval(state.timer);
+            clearInterval(state.perQinterval);
+            submitQuiz();
+          }
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const mm = Math.floor(state.remaining / 60)
+          .toString()
+          .padStart(2, "0");
+        const ss = (state.remaining % 60).toString().padStart(2, "0");
+        timerEl.textContent = `${mm}:${ss}`;
+        const percent = Math.round(
+          (100 * (state.totalTime - state.remaining)) / state.totalTime
+        );
+        progBar.style.width = percent + "%";
+      }
+
+      function autoAdvance() {
+        // if no answer, leave null (counts as skipped). move to next question
+        if (state.index < state.questions.length - 1) {
+          state.index++;
+          state.perQRemaining = 60;
+          renderQuestion();
+        } else {
+          // last question reached -> submit
+          submitQuiz();
+        }
+      }
+
+      // Submit logic
+      submitBtn.addEventListener("click", () => {
+        // confirm
+        if (confirm("Submit the quiz now?")) submitQuiz();
+      });
+
+      function submitQuiz() {
+        clearInterval(state.timer);
+        clearInterval(state.perQinterval);
+        // calculate score
+        let correct = 0,
+          attempted = 0;
+        state.questions.forEach((q, i) => {
+          const ans = state.answers[i];
+          if (ans !== null && ans !== undefined) {
+            attempted++;
+            if (ans === q.a) correct++;
+          }
+        });
+        const skipped = state.questions.length - attempted;
+        // show modal with results
+        resSection.textContent = state.section;
+        resTotal.textContent = state.questions.length;
+        resAttempted.textContent = attempted;
+        resSkipped.textContent = skipped;
+        resCorrect.textContent = correct;
+        resScore.textContent = `${correct} / ${state.questions.length}`;
+        resultModal.style.display = "flex";
+      }
+
+      closeResult.addEventListener("click", () => {
+        resultModal.style.display = "none";
+      });
+      retakeBtn.addEventListener("click", () => {
+        location.reload();
+      });
+
+      // dismiss modal on click outside
+      resultModal.addEventListener("click", (e) => {
+        if (e.target === resultModal) resultModal.style.display = "none";
+      });
+
+      // Optional keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (quizWrap.style.display === "block") {
+          if (e.key === "ArrowLeft") prevBtn.click();
+          if (e.key === "ArrowRight") nextBtn.click();
+          if (e.key >= "1" && e.key <= "9") {
+            const num = parseInt(e.key, 10) - 1;
+            if (num < state.questions.length) goTo(num);
+          }
+        }
+      });
+
+      // On unload, warn if quiz in progress
+      window.addEventListener("beforeunload", (e) => {
+        if (quizWrap.style.display === "block") {
+          e.preventDefault();
+          e.returnValue =
+            "You have an ongoing quiz. Are you sure you want to leave?";
+        }
+      });
+
+      // Small enhancement: clicking an option will reset per-question timer
+      choicesEl.addEventListener("click", () => {
+        state.perQRemaining = 60;
+      });
+
+      // Ensure jump UI updated when answers change (observe state.answers) - simplest: after selecting, update
+      const origSelectChoice = selectChoice;
+      // already selects and UI updates
+
+      // First paint: nothing else
+    </script>
+  </body>
+</html>
